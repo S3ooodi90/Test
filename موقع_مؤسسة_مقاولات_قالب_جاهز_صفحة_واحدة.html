@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مؤسسة الابتكارات الفريدة للمقاولات</title>
+  <meta name="description" content="قالب صفحة هبوط لمؤسسة مقاولات – عربي، متجاوب، جاهز للتخصيص (خدمات، مشاريع، نبذة، تواصل)." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --card:#111827;      /* gray-900 */
+      --muted:#94a3b8;     /* slate-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --brand:#d4a11d;     /* gold */
+      --brand-2:#0ea5e9;   /* sky-500 */
+      --sand:#f4f1ea;      /* sand */
+      --ok:#22c55e;
+      --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: "Cairo", system-ui, -apple-system, Segoe UI, Roboto, Noto Kufi Arabic, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1220 0%, #0f172a 60%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a{text-decoration:none
+  }
+    img{max-width:100%;display:block}
+    .container{width:min(1100px, 92vw);margin-inline:auto}
+    .btn{display:inline-flex;gap:.6rem;align-items:center;padding:.9rem 1.2rem;border-radius:999px;font-weight:700;border:1px solid transparent;transition:.25s ease;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),#e9b949);color:#1f2937;box-shadow:var(--shadow)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{border-color:#334155;color:#e2e8f0;background:#0b1220}
+    .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .7rem;border:1px solid #334155;border-radius:999px;font-size:.85rem;color:#cbd5e1}
+    header{position:sticky;top:0;background:rgba(15,23,42,.75);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid #1f2937}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding: .9rem 0}
+    .brand{display:flex;gap:.7rem;align-items:center;font-weight:800}
+    .brand .logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%, #ffd166, #d4a11d 60%, #9a6a00 100%);box-shadow:inset 0 0 12px rgba(0,0,0,.35)}
+    .nav a{color:#cbd5e1}
+    .nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{padding:clamp(2rem,4vw,3rem) 0 3rem}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+    .hero-card{background:linear-gradient(145deg,#0f172a,#0b1220);border:1px solid #1f2937;border-radius:var(--radius);padding:clamp(1.2rem,3vw,1.8rem);box-shadow:var(--shadow)}
+    .hero h1{font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.3;margin:.2rem 0 1rem}
+    .hero p{color:#cbd5e1}
+    .badges{display:flex;gap:.6rem;flex-wrap:wrap}
+    .stack{display:grid;gap:1rem}
+
+    /* Sections */
+    section{padding:3.5rem 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:1.3rem}
+    .section-head h2{font-size:1.6rem;margin:0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .card{background:linear-gradient(180deg,#0e1628,#0b121f);border:1px solid #1f2937;border-radius:var(--radius);padding:1rem}
+    .card h3{margin:.4rem 0 0;font-size:1.1rem}
+    .muted{color:var(--muted)}
+
+    /* Services */
+    .service-icon{width:44px;height:44px;border-radius:12px;background:#0b1220;display:grid;place-items:center;border:1px solid #1f2937}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+    .gallery a{position:relative;border-radius:14px;overflow:hidden;border:1px solid #1f2937}
+    .gallery a span{position:absolute;inset:auto 0 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45));padding:.6rem .7rem;font-weight:700}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+    .stat{background:#0b1220;border:1px solid #1f2937;border-radius:16px;padding:.9rem;text-align:center}
+    .stat .n{font-size:1.6rem;font-weight:800;color:#fbbf24}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    form input, form textarea, form select{
+      background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:.9rem;color:#e5e7eb;width:100%;
+    }
+    form textarea{grid-column:1/-1;min-height:140px;resize:vertical}
+
+    /* Footer */
+    footer{border-top:1px solid #1f2937;background:#0b1220;color:#94a3b8;padding:1.2rem 0;margin-top:2rem}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .about{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+
+    /* Floating WhatsApp */
+    .wa{
+      position:fixed;inset:auto 1rem 1rem auto;z-index:60;width:56px;height:56px;border-radius:999px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:var(--shadow)
+    }
+  .auto-style1 {
+	  font-family: "TheSansArab Plain";
+  }
+  </style>
+</head>
+<body>
+  <a class="wa" href="https://wa.me/9665XXXXXXXX" target="_blank" aria-label="تواصل واتساب">
+    <span class="auto-style1">
+    <!-- WhatsApp Icon -->
+    </span>
+  </span>
+  </a>
+
+  <span class="auto-style1">
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="false">
+          <!-- Helmet Icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 13a9 9 0 1 0-18 0v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3Z" stroke="#000" fill="#fbbf24"></path><path d="M3 13h18" stroke="#111827"></path><path d="M9 6h6v7H9z" fill="#0b1220" opacity=".25"></path></svg>
+        </div>
+        <span>مؤسسة الابتكارات الفريدة للمقاولات </span>
+      </span>
+      </div>
+      <nav>
+        <button class="auto-style1" id="menuBtn" aria-expanded="true">القائمة</button>
+        <ul id="navMenu">
+          <li><span class="auto-style1"><a href="#services">الخدمات</a></li>
+          <li><a href="#projects">المشاريع</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#contact">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-card">
+        <div class="badges" aria-label="أوسمة">
+          <span class="chip">🔒 معتمدون</span>
+          <span class="chip">🛠️ ضمان جودة</span>
+          <span class="chip">⏱️ التزام بالمواعيد</span>
+        </div>
+        <h1>حلول مقاولات متكاملة <span style="color:#fbbf24">من الأساس إلى التسليم</span></h1>
+        <p>ننفذ مشاريع تشييد وبناء وتشطيبات باحترافية عالية، باستخدام مواد معتمدة وفِرق عمل خبيرة.
+        نغطي الإنشاءات، الترميم، الأعمال الكهربائية والميكانيكية، والواجهات.</p>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem">
+          <a class="btn btn-primary" href="#contact">اطلب عرض سعر</a>
+          <a class="btn btn-ghost" href="#projects">شاهد أعمالنا</a>
+        </div>
+      </div>
+      <div class="hero-card stack">
+        <img alt="موقع عمل إنشائي" src="https://images.unsplash.com/photo-1541976076758-347942db1974?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" style="border-radius:14px;border:1px solid #1f2937;aspect-ratio:16/9;object-fit:cover">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+          <div class="card" style="display:flex;align-items:center;gap:.8rem">
+            <div class="service-icon">🏗️</div>
+            <div>
+              <div class="muted" style="font-size:.85rem">سنوات الخبرة</div>
+              <div style="font-weight:800;font-size:1.2rem" data-counter="12">12</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;align-items:center;gap:.8rem">
+            <div class="service-icon">✅</div>
+            <div>
+              <div class="muted" style="font-size:.85rem">مشاريع منجزة</div>
+              <div style="font-weight:800;font-size:1.2rem" data-counter="240">240</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container">
+    <div class="section-head">
+      <h2>خدماتنا</h2>
+      <span class="muted">حلول شاملة بمستوى واحد من الجودة</span>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="service-icon">🏢</div><h3>إنشاء المباني</h3><p class="muted">مبانٍ سكنية وتجارية، خرسانة مسلحة وهياكل حديدية، مع إدارة مشروع كاملة.</p></div>
+      <div class="card"><div class="service-icon">🎨</div><h3>تشطيبات فاخرة</h3><p class="muted">ديكورات داخلية وخارجية، أرضيات وجدران، أسقف جبسية وأعمال الدهان.</p></div>
+      <div class="card"><div class="service-icon">🧱</div><h3>ترميم وتأهيل</h3><p class="muted">معالجة التشققات والرطوبة، تدعيم الهياكل، تحسين كفاءة الطاقة للمباني.</p></div>
+      <div class="card"><div class="service-icon">⚡</div><h3>أعمال كهربائية</h3><p class="muted">لوحات توزيع، تمديدات، إنارة ذكية، التزام كامل باشتراطات السلامة.</p></div>
+      <div class="card"><div class="service-icon">💧</div><h3>سباكة وميكانيكا</h3><p class="muted">شبكات مياه وصرف، تمديدات تكييف وتبريد، مضخات وخزانات.</p></div>
+      <div class="card"><div class="service-icon">🪟</div><h3>واجهات وأنظمة</h3><p class="muted">ألومنيوم وزجاج، كلادينج، عوازل حرارية ومائية، واجهات تهوية.</p></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <div class="section-head">
+      <h2>نماذج من أعمالنا</h2>
+      <div class="muted">تشكيلة مختارة من المشاريع المنفذة</div>
+    </div>
+    <div class="gallery">
+      <a href="#" aria-label="مشروع 1"><img alt="مشروع 1" src="https://images.unsplash.com/photo-1465804575741-338df8554e0b?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>مستودع صناعي</span></a>
+      <a href="#" aria-label="مشروع 2"><img alt="مشروع 2" src="https://images.unsplash.com/photo-1496302662116-35cc4f36df92?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>مجمّع تجاري</span></a>
+      <a href="#" aria-label="مشروع 3"><img alt="مشروع 3" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>فلل سكنية</span></a>
+      <a href="#" aria-label="مشروع 4"><img alt="مشروع 4" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>مكاتب إدارية</span></a>
+      <a href="#" aria-label="مشروع 5"><img alt="مشروع 5" src="https://images.unsplash.com/photo-1504307651541-d4c8b3b5d0b9?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>تأهيل مدرسة</span></a>
+      <a href="#" aria-label="مشروع 6"><img alt="مشروع 6" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"><span>مركز طبي</span></a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container">
+    <div class="section-head">
+      <h2>نبذة عن المؤسسة</h2>
+      <span class="muted">نضع السلامة والجودة في المقدمة</span>
+    </div>
+    <div class="about">
+      <div class="card">
+        <p>"مؤسسة البناء المتقن" شركة سعودية تعمل في قطاع المقاولات العامة. التزمنا بمعايير السلامة والجودة وفق كود البناء السعودي، ونوفّر إدارة مشاريع احترافية من الدراسة وحتى التسليم.</p>
+        <ul class="muted" style="margin:0;padding-right:1rem">
+          <li>سجلات خالية من الحوادث الجسيمة</li>
+          <li>فِرق متخصصة ومعتمدة</li>
+          <li>توريد من موردين موثوقين</li>
+        </ul>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="n" data-counter="98">98%</div><div class="muted">رضا العملاء</div></div>
+          <div class="stat"><div class="n" data-counter="35">35</div><div class="muted">موظف وفني</div></div>
+          <div class="stat"><div class="n" data-counter="18">18</div><div class="muted">مدينة مُغطاة</div></div>
+          <div class="stat"><div class="n" data-counter="4">4.8★</div><div class="muted">تقييمات</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="section-head">
+      <h2>تواصل معنا</h2>
+      <span class="muted">نسعد بخدمتكم وتقديم عرض سعر سريع</span>
+    </span>
+    </div>
+    <div class="card" style="display:grid;gap:1rem">
+      <form id="qform">
+        <input name="name" placeholder="الاسم الكامل *" required="" class="auto-style1">
+        <input name="phone" placeholder="رقم الجوال *" required="" class="auto-style1">
+        <input name="email" placeholder="البريد الإلكتروني" class="auto-style1">
+        <select name="service" class="auto-style1">
+          <option>إنشاء مبنى جديد</option>
+          <option>تشطيبات</option>
+          <option>ترميم</option>
+          <option>أخرى</option>
+        </select>
+        <textarea name="msg" placeholder="أكتب تفاصيل مختصرة عن مشروعك *" required="" class="auto-style1"></textarea>
+        <div style="display:flex;gap:.7rem">
+          <button class="btn btn-primary" type="submit" style="font-family: 'TheSansArab Plain'">إرسال الطلب</button>
+            <span class="auto-style1">
+          <a class="btn btn-ghost" href="tel:+9665XXXXXXXX">اتصال مباشر</a>
+        </div>
+      </form>
+      <div class="muted" style="display:grid;gap:.3rem">
+        <div>📍 العنوان: جدة، المملكة العربية السعودية</div>
+        <div>✉️ البريد: info@yourcompany.sa</div>
+        <div>🕘 ساعات العمل: 9 ص – 6 م (الأحد – الخميس)</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>© <span id="year">2025</span> مؤسسة البناء المتقن – جميع الحقوق محفوظة</div>
+      <div style="display:flex;gap:.8rem">
+        <a href="#services">الخدمات</a>·
+        <a href="#projects">المشاريع</a>·
+        <a href="#about">من نحن</a>·
+        <a href="#contact">تواصل</a>
+      </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menuBtn');
+    const nav = document.getElementById('navMenu');
+    btn?.addEventListener('click', ()=>{
+      const open = nav.style.display === 'block';
+      nav.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Counters animation
+    const counters = [...document.querySelectorAll('[data-counter]')];
+    const animate = (el)=>{
+      const target = el.getAttribute('data-counter');
+      const num = parseFloat(String(target).replace(/[^0-9.]/g,'')) || 0;
+      const suffix = String(target).replace(/[0-9.]/g,'');
+      const start = 0; const dur = 1200; const t0 = performance.now();
+      const step = (t)=>{
+        const p = Math.min(1,(t-t0)/dur);
+        el.textContent = (start + (num-start)*p).toFixed(num%1?1:0) + suffix;
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es)=>{
+      es.forEach(e=>{ if(e.isIntersecting){ animate(e.target); io.unobserve(e.target); } })
+    },{threshold:.8});
+    counters.forEach(c=>io.observe(c));
+
+    // Form (demo only)
+    const form = document.getElementById('qform');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      alert('تم استلام طلبك بنجاح! سنعاود الاتصال بك قريبًا.\n\n' + JSON.stringify(data, null, 2));
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- SEO / Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ConstructionCompany",
+    "name": "مؤسسة البناء المتقن",
+    "address": {"@type": "PostalAddress", "addressLocality": "جدة", "addressCountry": "SA"},
+    "telephone": "+9665XXXXXXXX",
+    "email": "info@yourcompany.sa",
+    "url": "https://example.com",
+    "areaServed": "SA",
+    "logo": "",
+    "sameAs": []
+  }
+  </script>
+
+
+</body>
+</html>
